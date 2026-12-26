@@ -16,6 +16,7 @@ AHQ は、複数のコーディングエージェントのセッションを並�
    | --- | --- | --- | --- |
    | 配色（画面・ターミナル） | テーマ | `docs/ja/manifest.md`、`docs/ja/theme.md` | 不要 |
    | 通知音 | サウンドパック | `docs/ja/manifest.md`、`docs/ja/soundpack.md` | 不要 |
+   | 読み上げの言葉の読み方 | 読み上げ辞書パック | `docs/ja/manifest.md`、`docs/ja/speechdictionary.md` | 不要 |
    | 画面（UI）を持つ機能 | views | `docs/ja/manifest.md`、`docs/ja/views.md` | 通常は必要（Vite） |
    | AHQ のイベントへの反応 | hooks | `docs/ja/manifest.md`、`docs/ja/hooks.md` | JS 1 ファイルなら不要 |
 
@@ -24,14 +25,14 @@ AHQ は、複数のコーディングエージェントのセッションを並�
 
 ## 作り方
 
-### テーマ・サウンドパック（ビルド不要）
+### テーマ・サウンドパック・読み上げ辞書パック（ビルド不要）
 
-- このディレクトリの直下に `manifest.json`（と、サウンドパックなら音声ファイル）を書きます。
+- このディレクトリの直下に `manifest.json`（と、サウンドパックなら音声ファイル、読み上げ辞書パックなら辞書ファイル）を書きます。
 - 仕様の必須項目を満たしているかを、書いたあとに必ず確認してください。特にテーマは、`tokens` の **30 個のキーがすべて必要**です（`docs/ja/theme.md`）。`terminalTheme` には CSS 関数（`color-mix()` など）を使えません。
 - インストールします。
 
   ```sh
-  zip -r ahq-<category>-<id>-<version>.zip manifest.json <音声ファイルなど>
+  zip -r ahq-<category>-<id>-<version>.zip manifest.json <音声ファイル・辞書ファイルなど>
   ahq extension install ahq-<category>-<id>-<version>.zip --overwrite
   ```
 
@@ -62,6 +63,7 @@ AHQ は、複数のコーディングエージェントのセッションを並�
 - テーマの `tokens` の不足は `warning:` に出ず、AHQ の画面のトースト（約 3 秒で消える）にしか出ません。インストールの直後に、ユーザーに「エラーのトーストが出なかったか」「設定のテーマの一覧に出ているか」を確認してください。
 - 拡張が一覧に出ているかは、`ahq extension list` で確認できます。`ahq extension install` は、成功すると 1 行を出力します。登録された内容を見たいときは `--json` を付けます。
 - サウンドパックは、AHQ の設定の「完了サウンド」「確認待ちサウンド」に `<拡張id>.<サウンドid>` が出るか、ユーザーに確認してもらいます。
+- 読み上げ辞書パックは、AHQ の辞書エディタ（設定の「読み上げ」の「辞書エディタを開く」。読み上げがオフのときは開けません）の「辞書パック」タブに辞書が出るか、ユーザーに確認してもらいます。
 
 ## 守ること
 

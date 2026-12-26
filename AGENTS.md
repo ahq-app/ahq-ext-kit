@@ -14,6 +14,7 @@ AHQ is a Mac app that runs the sessions of several coding agents side by side. A
    | --- | --- | --- | --- |
    | Colors (UI and terminal) | Theme | `docs/en/manifest.md`, `docs/en/theme.md` | Not required |
    | Notification sounds | Sound pack | `docs/en/manifest.md`, `docs/en/soundpack.md` | Not required |
+   | How words are read aloud | Speech dictionary pack | `docs/en/manifest.md`, `docs/en/speechdictionary.md` | Not required |
    | A feature with screens (UI) | views | `docs/en/manifest.md`, `docs/en/views.md` | Usually required (Vite) |
    | Reacting to AHQ events | hooks | `docs/en/manifest.md`, `docs/en/hooks.md` | Not required for a single JS file |
 
@@ -22,14 +23,14 @@ AHQ is a Mac app that runs the sessions of several coding agents side by side. A
 
 ## How to build
 
-### Themes and sound packs (no build)
+### Themes, sound packs and speech dictionary packs (no build)
 
-- Write `manifest.json` (and the audio files, for a sound pack) directly in this directory.
+- Write `manifest.json` (and the audio files for a sound pack, or the dictionary files for a speech dictionary pack) directly in this directory.
 - After writing, always check that you satisfy the required items of the specification. For themes in particular, **all 36 keys of `tokens` are required** (`docs/en/theme.md`). `terminalTheme` cannot use CSS functions such as `color-mix()`.
 - Install it.
 
   ```sh
-  zip -r ahq-<category>-<id>-<version>.zip manifest.json <audio files, etc.>
+  zip -r ahq-<category>-<id>-<version>.zip manifest.json <audio files, dictionary files, etc.>
   ahq extension install ahq-<category>-<id>-<version>.zip --overwrite
   ```
 
@@ -60,6 +61,7 @@ AHQ is a Mac app that runs the sessions of several coding agents side by side. A
 - Missing `tokens` in a theme do not show up as a `warning:`; they appear only as a toast (which disappears after about 3 seconds) in AHQ's screen. Right after installing, ask the user whether an error toast appeared and whether the theme shows up in the theme list in the settings.
 - `ahq extension list` shows whether the extension is listed. On success, `ahq extension install` prints one line. Add `--json` to see what was registered.
 - For a sound pack, ask the user to check that `<extension id>.<sound id>` appears under "完了サウンド" (completion sound) and "確認待ちサウンド" (waiting-for-approval sound) in AHQ's settings.
+- For a speech dictionary pack, ask the user to check that the dictionaries appear in the 「辞書パック」 (dictionary packs) tab of AHQ's dictionary editor (「辞書エディタを開く」 under 「読み上げ」 in the settings; it cannot be opened while reading aloud is off).
 
 ## Rules
 
