@@ -20,7 +20,7 @@ An AHQ extension is a directory containing a `manifest.json` (or a zip of that d
 | `manifestVersion` | ✓ | `1` (an integer of 1 or more). |
 | `id` | ✓ | The extension's global ID. Starts with an alphanumeric character, then only alphanumerics, `_` and `-`, up to 64 characters in total (`^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$`). |
 | `name` | ✓ | Display name. Shown in the extension list. |
-| `category` | ✓ | Classification in the list. One of `theme` / `soundpack` / `addon`. |
+| `category` | ✓ | Classification in the list. One of `theme` / `soundpack` / `speechdictionary` / `addon`. |
 | `version` | - | The extension's own version (e.g. `1.2.0`). Any format is accepted and shown as is. |
 | `author` / `authorUrl` / `homepage` | - | The author's name, the author's URL, and the extension's home page. |
 | `description` | - | A short description shown in the list. |
@@ -30,6 +30,7 @@ An AHQ extension is a directory containing a `manifest.json` (or a zip of that d
 ### Choosing a `category`
 - `theme`: an extension that provides only themes.
 - `soundpack`: an extension that provides only sound packs.
+- `speechdictionary`: an extension that provides only speech dictionary packs.
 - `addon`: everything else (extensions with `hooks` or `views`).
 
 ## Contributions
@@ -41,22 +42,23 @@ You declare what an extension provides with the following keys. **At least one i
 | `theme` | A color theme (one) | No | [theme.md](theme.md) |
 | `themes` | Color themes (several variants) | No | [theme.md](theme.md) |
 | `soundPack` | Notification sounds | No | [soundpack.md](soundpack.md) |
+| `speechDictionary` | Dictionaries for reading aloud | No | [speechdictionary.md](speechdictionary.md) |
 | `views` | Screens (UI) | Yes (inside an iframe) | [views.md](views.md) |
 | `hooks` + `main` | Reactions to AHQ events | Yes (in AHQ's built-in JS runtime) | [hooks.md](hooks.md) |
 
-Themes and sound packs are data-only extensions without code. They can consist of just `manifest.json` and, if needed, audio files. No build is required.
+Themes, sound packs and speech dictionary packs are data-only extensions without code. They can consist of just `manifest.json` and, if needed, audio files or dictionary files. No build is required.
 
 ## Classification by how you build it
 
 | What you want to build | Build | Notes |
 | --- | --- | --- |
-| Theme / sound pack | Not required | Just write `manifest.json` (and audio files) and put them in a zip. |
+| Theme / sound pack / speech dictionary pack | Not required | Just write `manifest.json` (and audio or dictionary files) and put them in a zip. |
 | Extension with screens | Usually required | If you use TypeScript / SCSS, you need to build with Vite. A template is available ([views.md](views.md)). |
 | Hooks-only extension | Not required for a single JS file | A build is needed if you write it in TypeScript. |
 
 ## Installing and managing
 
-Put the extension in a zip and install it with the `ahq` command. If AHQ is running, the change is applied without restarting (themes, sounds, screens and hooks alike).
+Put the extension in a zip and install it with the `ahq` command. If AHQ is running, the change is applied without restarting (themes, sounds, speech dictionaries, screens and hooks alike).
 
 ```sh
 ahq extension install <path or URL of the zip> [--overwrite] [--json]
@@ -76,8 +78,8 @@ ahq extension uninstall <id>
 - Name the file `ahq-<category>-<id>-<version>.zip` (e.g. `ahq-addon-my-extension-0.1.0.zip`).
 
 ```sh
-# Example of an extension that needs no build (theme / sound pack)
-zip -r ahq-theme-my-theme-0.1.0.zip manifest.json   # add audio files too, if any
+# Example of an extension that needs no build (theme / sound pack / speech dictionary pack)
+zip -r ahq-theme-my-theme-0.1.0.zip manifest.json   # add audio or dictionary files too, if any
 ahq extension install ahq-theme-my-theme-0.1.0.zip --overwrite
 ```
 
@@ -86,9 +88,9 @@ ahq extension install ahq-theme-my-theme-0.1.0.zip --overwrite
 `manifest.json` is validated at install time, and a problem causes an error. The main causes are:
 
 - `manifestVersion` / `name` / `id` / `category` is missing or invalid.
-- `category` is none of `theme` / `soundpack` / `addon`.
+- `category` is none of `theme` / `soundpack` / `speechdictionary` / `addon`.
 - When you place a directory by hand, its `id` does not match the directory name.
-- There is no contribution at all (`theme` / `themes` / `soundPack` / `hooks` / `views`).
+- There is no contribution at all (`theme` / `themes` / `soundPack` / `speechDictionary` / `hooks` / `views`).
 - A required item of a contribution is missing (see each document for details).
 
 ## Naming rules for ids

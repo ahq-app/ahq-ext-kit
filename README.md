@@ -8,6 +8,7 @@ Specifications and instructions for coding agents (`AGENTS.md`) for building ext
 
 - **Themes**: colors for the UI and the terminal
 - **Sound packs**: notification sounds
+- **Speech dictionary packs**: how words are read aloud
 - **Screens (views)**: add your own screens inside AHQ
 - **Hooks**: react to events inside AHQ
 
@@ -24,6 +25,7 @@ Start your coding agent there and **just tell it what you want to build**. For e
 
 - "Make a dark, blue-tinted theme similar to Nord"
 - "Make a sound pack with a short chime that plays on completion"
+- "Make a dictionary pack that reads IT terms correctly"
 - "Make a screen that shows the name of the selected project"
 
 The agent reads the specifications in `AGENTS.md` and `docs/en/`, writes the files that are needed, and installs them into AHQ. For extensions that need a build, such as ones with screens, it fetches and uses the template ([ahq-ext-template-vite](https://github.com/ahq-app/ahq-ext-template-vite)).
@@ -44,6 +46,7 @@ If you build by hand without an agent, refer to the following.
 | [docs/en/manifest.md](docs/en/manifest.md) | Common rules for `manifest.json`, installation, how to make the zip |
 | [docs/en/theme.md](docs/en/theme.md) | Themes |
 | [docs/en/soundpack.md](docs/en/soundpack.md) | Sound packs |
+| [docs/en/speechdictionary.md](docs/en/speechdictionary.md) | Speech dictionary packs |
 | [docs/en/views.md](docs/en/views.md) | Screens |
 | [docs/en/hooks.md](docs/en/hooks.md) | Hooks |
 

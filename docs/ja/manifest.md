@@ -20,7 +20,7 @@ AHQ の拡張機能は、`manifest.json` を持つディレクトリ（または
 | `manifestVersion` | ✓ | `1`（1 以上の整数）。 |
 | `id` | ✓ | 拡張のグローバル ID。英数字で始まり、英数字・`_`・`-` のみ、64 文字以内（`^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$`）。 |
 | `name` | ✓ | 表示名。拡張機能の一覧に出る。 |
-| `category` | ✓ | 一覧での分類。`theme` / `soundpack` / `addon` のいずれか。 |
+| `category` | ✓ | 一覧での分類。`theme` / `soundpack` / `speechdictionary` / `addon` のいずれか。 |
 | `version` | - | 拡張自身のバージョン（例: `1.2.0`）。形式は自由で、そのまま表示される。 |
 | `author` / `authorUrl` / `homepage` | - | 作者名・作者の URL・拡張のホームページ。 |
 | `description` | - | 一覧に出る短い説明。 |
@@ -30,6 +30,7 @@ AHQ の拡張機能は、`manifest.json` を持つディレクトリ（または
 ### `category` の選び方
 - `theme`: テーマだけを提供する拡張。
 - `soundpack`: サウンドパックだけを提供する拡張。
+- `speechdictionary`: 読み上げ辞書パックだけを提供する拡張。
 - `addon`: それ以外（`hooks` や `views` を持つ拡張）。
 
 ## 提供機能（contribution）
@@ -41,22 +42,23 @@ AHQ の拡張機能は、`manifest.json` を持つディレクトリ（または
 | `theme` | 配色テーマ（1 つ） | なし | [theme.md](theme.md) |
 | `themes` | 配色テーマ（複数のバリエーション） | なし | [theme.md](theme.md) |
 | `soundPack` | 通知音 | なし | [soundpack.md](soundpack.md) |
+| `speechDictionary` | 読み上げの辞書 | なし | [speechdictionary.md](speechdictionary.md) |
 | `views` | 画面（UI） | あり（iframe 内） | [views.md](views.md) |
 | `hooks` + `main` | AHQ のイベントへの反応 | あり（AHQ 内の JS 実行環境） | [hooks.md](hooks.md) |
 
-テーマとサウンドパックは、コードを持たないデータだけの拡張です。`manifest.json` と、必要なら音声ファイルだけで構成できます。ビルドも不要です。
+テーマ・サウンドパック・読み上げ辞書パックは、コードを持たないデータだけの拡張です。`manifest.json` と、必要なら音声ファイルや辞書ファイルだけで構成できます。ビルドも不要です。
 
 ## 作り方による分類
 
 | 作りたいもの | ビルド | 備考 |
 | --- | --- | --- |
-| テーマ・サウンドパック | 不要 | `manifest.json`（と音声ファイル）を書いて zip にまとめるだけ。 |
+| テーマ・サウンドパック・読み上げ辞書パック | 不要 | `manifest.json`（と音声ファイルや辞書ファイル）を書いて zip にまとめるだけ。 |
 | 画面付きの拡張 | 通常は必要 | TypeScript / SCSS を使うなら Vite でのビルドが必要。テンプレートがある（[views.md](views.md)）。 |
 | hooks だけの拡張 | JS 1 ファイルなら不要 | TypeScript で書くならビルドが必要。 |
 
 ## インストールと管理
 
-拡張は、zip にまとめて `ahq` コマンドでインストールします。AHQ が起動中なら、再起動せずに反映されます（テーマ・サウンド・画面・フックのすべて）。
+拡張は、zip にまとめて `ahq` コマンドでインストールします。AHQ が起動中なら、再起動せずに反映されます（テーマ・サウンド・読み上げ辞書・画面・フックのすべて）。
 
 ```sh
 ahq extension install <zip のパス または URL> [--overwrite] [--json]
@@ -76,8 +78,8 @@ ahq extension uninstall <id>
 - ファイル名は、`ahq-<category>-<id>-<version>.zip`（例: `ahq-addon-my-extension-0.1.0.zip`）にします。
 
 ```sh
-# ビルド不要の拡張（テーマ・サウンドパック）の例
-zip -r ahq-theme-my-theme-0.1.0.zip manifest.json   # 音声ファイルがあれば一緒に
+# ビルド不要の拡張（テーマ・サウンドパック・読み上げ辞書パック）の例
+zip -r ahq-theme-my-theme-0.1.0.zip manifest.json   # 音声ファイルや辞書ファイルがあれば一緒に
 ahq extension install ahq-theme-my-theme-0.1.0.zip --overwrite
 ```
 
@@ -86,9 +88,9 @@ ahq extension install ahq-theme-my-theme-0.1.0.zip --overwrite
 インストール時に `manifest.json` が検証され、問題があるとエラーになります。主な原因は次のとおりです。
 
 - `manifestVersion` / `name` / `id` / `category` が無い、または不正。
-- `category` が `theme` / `soundpack` / `addon` のいずれでもない。
+- `category` が `theme` / `soundpack` / `speechdictionary` / `addon` のいずれでもない。
 - 手動でディレクトリに置いた場合に、`id` がディレクトリ名と一致しない。
-- 提供機能（`theme` / `themes` / `soundPack` / `hooks` / `views`）が 1 つも無い。
+- 提供機能（`theme` / `themes` / `soundPack` / `speechDictionary` / `hooks` / `views`）が 1 つも無い。
 - 各提供機能の必須項目の不足（詳細は各ドキュメント）。
 
 ## id の命名規則
