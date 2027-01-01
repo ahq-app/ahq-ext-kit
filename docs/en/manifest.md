@@ -96,3 +96,5 @@ ahq extension install ahq-theme-my-theme-0.1.0.zip --overwrite
 ## Naming rules for ids
 
 The ids of AHQ's built-in themes and sounds do not contain `.`. What an extension provides is composed by AHQ into a dot-separated form (`<extension id>.theme`, `<extension id>.<variant id>.theme`, `<extension id>.<sound id>`, `<extension id>.<view id>`). Because of this, they never collide with built-in ids. The extension itself does not need to put a `.` in its ids.
+
+To avoid clashing with another author's extension, we recommend starting the extension's `id` with your author name (e.g. `yourname-my-theme`). Two extensions with the same `id` cannot be installed side by side: the one installed later overwrites the other.
